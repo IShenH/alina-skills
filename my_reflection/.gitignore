@@ -1,0 +1,9 @@
+# 本地私有配置：保存路径与标签前缀，不随仓库分发
+references/paths.md
+
+# 系统与编辑器杂物
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

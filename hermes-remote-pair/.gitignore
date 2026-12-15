@@ -1,0 +1,11 @@
+# 敏感信息（绝不提交）
+.env
+*.key
+hermes_api_key.txt
+*api_key*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+__pycache__/
+*.log

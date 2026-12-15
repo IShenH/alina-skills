@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<SKILL_DIR>/scripts/handover_tool.py\" --handover-dir \"<HUB_DIR>/handover\" --guard-hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

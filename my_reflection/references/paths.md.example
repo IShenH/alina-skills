@@ -1,0 +1,11 @@
+# 复制本文件为 paths.md，按自己的情况改。
+# paths.md 是本地私有配置（已在 .gitignore 里排除），存的是你自己的路径，不要提交。
+# 存在 paths.md 时，SKILL.md 的保存规则完全以它为准；不存在则用默认规则（笔记根 = 当前工作区的 notes/）。
+
+笔记根: ~/notes             # 三种产出都放在这个目录下
+速记: quick-note                   # 速记放这里
+学习心得: learning-notes     # 速记升级成完整心得后，文件移到这里
+项目档案: project-archives   # 项目档案放这里，文件名用项目名、不带日期
+笔记头部: 开                 # 是否写 frontmatter（date / type / tags）：开 / 关
+标签前缀: reflection         # frontmatter 标签的一级，如 reflection/learning
+链接写法: 相关笔记：笔记名    # 默认中性写法；用 Obsidian/Wiki 双链就改成 [[笔记名]]

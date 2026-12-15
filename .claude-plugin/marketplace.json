@@ -1,0 +1,26 @@
+{
+  "name": "alina-skills",
+  "description": "面向个人开发者与超级个体的轻量 Agent Skills 合集：hub-handover、project-doc-bootstrap、voice-profile、high-eq-chat、my_reflection、concept-learning、hermes-remote-pair。",
+  "owner": {
+    "name": "IShenH"
+  },
+  "plugins": [
+    {
+      "name": "alina-skills",
+      "description": "Lightweight Markdown-first skills for cross-session personal hub handover, project doc bootstrap, personal writing voice profiling, high-EQ communication, session reflection, concept learning, and remote agent pairing.",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./hub-handover",
+        "./project-doc-bootstrap",
+        "./voice-profile",
+        "./high-eq-chat",
+        "./my_reflection",
+        "./concept-learning",
+        "./hermes-remote-pair/hermes-remote-client",
+        "./hermes-remote-pair/hermes-remote-server"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# 本地私有配置：存档去向等个人偏好，不随仓库分发
+references/local.md
+
+# 系统与编辑器杂物
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
