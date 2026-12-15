@@ -47,14 +47,14 @@ Clone this repository and copy any skill folder into your client's skills direct
 If you juggle multiple local repositories (code + writing + ops) across separate windows and days, and don't want to maintain SQLite lock engines or fragile background daemons just to keep your master ledger straight, `hub-handover` gives you a lean, zero-dependency closed loop:
 
 1. **One-command hub scaffold (`--init` + `templates/`)**
-   - Generates `AGENTS.md` (with explicit module isolation and Codex 32 KiB cumulative budget reminders), a 1-line `CLAUDE.md` (`@AGENTS.md` bridge to avoid Claude Code shadowing and Windows symlink pitfalls), a compact 60–80 line `FOCUS.md`, `PROJECTS_MAP.md`, `docs/decisions.md`, and a sub-project template with a top-20-line state machine.
+   - Generates `AGENTS.md` (with explicit module isolation and Codex 32 KiB cumulative budget reminders), a 1-line `CLAUDE.md` (`@AGENTS.md` bridge to avoid Claude Code shadowing and Windows symlink pitfalls), a compact 60–80 line `FOCUS.md`, `PROJECTS_MAP.md`, a `memory/` layer (`profile.md`, `decisions.md`, `people.md`), and a sub-project template with a top-20-line state machine.
 2. **Append-only receipt inbox (`--write` / `--pre-hook` / `--archive`)**
    - Worker windows never edit the master ledger directly. After real deliverables, they append a `<=10`-line receipt into `handover/`. A single bound hub session ingests pending receipts via a `PreInvocation` hook, updates the master files once, and archives the inbox — preventing concurrent overwrites with zero databases.
 3. **Code-level `PreToolUse` write-protection guard (`--guard-hook`)**
-   - Verbal "do not edit" rules degrade in long conversations. `--guard-hook` enforces hard blocks on 5 default core files (`AGENTS.md`, `CLAUDE.md`, `FOCUS.md`, `PROJECTS_MAP.md`, `docs/decisions.md`, plus custom `extraPaths` via `.hub_protect.json`).
+   - Verbal "do not edit" rules degrade in long conversations. `--guard-hook` enforces hard blocks on core hub & memory files (`AGENTS.md`, `CLAUDE.md`, `FOCUS.md`, `PROJECTS_MAP.md`, `memory/profile.md`, `memory/decisions.md`, `memory/people.md`, plus legacy `docs/decisions.md` and custom `extraPaths` via `.hub_protect.json`).
    - One script auto-detects **Antigravity** (`exit 0` + JSON `deny`) and **Claude Code** (`exit 2` + `stderr`), allowing only the bound hub session ID in `.hub_session.json`.
 4. **1-second deterministic audit (`--audit`)**
-   - Zero-token local health check covering `AGENTS.md` line/byte limits & Codex 32 KiB cumulative truncation risk, `CLAUDE.md` bridge conflicts, `FOCUS.md` bloat & overdue dates, broken intra-hub links & bare `[[wikilink]]` ambiguity, plaintext secret leaks, and stale archives.
+   - Zero-token local health check covering `AGENTS.md` line/byte limits & Codex 32 KiB cumulative truncation risk, `CLAUDE.md` bridge conflicts, `FOCUS.md` bloat, overdue dates & 7-day staleness, broken intra-hub links & bare `[[wikilink]]` ambiguity, plaintext secret leaks, and stale archives.
    - Rides silently at the end of `--archive` (zero noise when clean; surfaces warnings immediately when something drifts).
 5. **3-question conversation retention filter**
    - Clear boundary for read-only chat windows (zero handover needed) plus a 10-line extraction prompt to eliminate window-closing anxiety.

@@ -61,7 +61,9 @@ class HubHandoverTests(unittest.TestCase):
             "CLAUDE.md",
             "FOCUS.md",
             "PROJECTS_MAP.md",
-            "docs/decisions.md",
+            "memory/profile.md",
+            "memory/decisions.md",
+            "memory/people.md",
             "docs/project-template.md",
             "handover/README.md",
             ".agents/hooks.json",
@@ -143,7 +145,7 @@ class HubHandoverTests(unittest.TestCase):
     def test_guard_hook_antigravity_and_claude_code(self) -> None:
         run_tool(["--init", str(self.hub)])
         focus_path = str(self.hub / "FOCUS.md")
-        decisions_path = str(self.hub / "docs" / "decisions.md")
+        decisions_path = str(self.hub / "memory" / "decisions.md")
         unprotected_path = str(self.hub / "scratch.md")
 
         # 1. Unbound hub -> Antigravity force_ask; --strict -> deny.
@@ -195,8 +197,8 @@ class HubHandoverTests(unittest.TestCase):
         self.assertEqual(g_deny.returncode, 0)
         self.assertEqual(json.loads(g_deny.stdout)["decision"], "deny")
 
-        # Non-hub denied on AGENTS.md and CLAUDE.md as well.
-        for protected_entry in ("AGENTS.md", "CLAUDE.md"):
+        # Non-hub denied on AGENTS.md, CLAUDE.md, and memory/*.md as well.
+        for protected_entry in ("AGENTS.md", "CLAUDE.md", "memory/profile.md", "memory/people.md"):
             g_entry = run_tool(
                 ["--hub-dir", str(self.hub), "--guard-hook"],
                 stdin_payload={
@@ -305,9 +307,10 @@ class HubHandoverTests(unittest.TestCase):
             encoding="utf-8",
         )
 
+        focus_text = (self.hub / "FOCUS.md").read_text(encoding="utf-8").replace("YYYY-MM-DD", "2026-11-30", 1)
         focus_extra = "\n" + "\n".join(f"- [x] done {i}" for i in range(6)) + "\n- **2026-01-10**：过期节点\n"
         (self.hub / "FOCUS.md").write_text(
-            (self.hub / "FOCUS.md").read_text(encoding="utf-8") + focus_extra,
+            focus_text + focus_extra,
             encoding="utf-8",
         )
 
@@ -326,6 +329,9 @@ class HubHandoverTests(unittest.TestCase):
         self.assertIn("broken_link", checks)
         self.assertIn("wikilink_ambiguity", checks)
         self.assertIn("secret_leak", checks)
+        # Ensure stale FOCUS.md update date (>7 days) is reported.
+        focus_msgs = [item["message"] for item in report["findings"] if item["check"] == "focus_health"]
+        self.assertTrue(any("更新日期停留在 2026-11-30" in m for m in focus_msgs), focus_msgs)
         # Ensure secret value itself is never echoed in output.
         self.assertNotIn(fake_token, res.stdout)
 

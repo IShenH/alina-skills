@@ -46,10 +46,10 @@ Clone 本仓库后，把对应 skill 子目录复制到你客户端的 skills �
 
 如果你同时推进多个分散在不同目录的项目，既写代码又做内容，又不想为了管记忆去折腾 SQLite 写锁或重型后台服务，`hub-handover` 提供了一套纯 Markdown + 单文件零依赖 Python 脚本的极简闭环：
 
-1. **一键初始化极简骨架（`--init` + `templates/`）**：`AGENTS.md`（含显式模块隔离与 Codex 32 KiB 累计字节提醒）+ 1 行 `CLAUDE.md`（`@AGENTS.md` 跨工具桥接）+ 60–80 行 `FOCUS.md` + `PROJECTS_MAP.md` + 顶部 20 行状态机子项目模板。
+1. **一键初始化极简骨架（`--init` + `templates/`）**：`AGENTS.md`（含显式模块隔离与 Codex 32 KiB 累计字节提醒）+ 1 行 `CLAUDE.md`（`@AGENTS.md` 跨工具桥接）+ 60–80 行 `FOCUS.md` + `PROJECTS_MAP.md` + `memory/` 长期记忆层（`profile.md` / `decisions.md` / `people.md`）+ 顶部 20 行状态机子项目模板。
 2. **轻信箱交接（`--write` / `--pre-hook` / `--archive`）**：业务窗口禁止直接改总账，完成真实交付后往 `handover/` 追加 ≤10 行独立回执；唯一总管窗口通过 `PreInvocation` 钩子自动感知并统一合入归档，零数据库防并发覆盖。
 3. **代码级写保护硬拦（`--guard-hook`）**：兼容 **Antigravity**（JSON `deny`）与 **Claude Code**（`exit 2`）的 `PreToolUse` 钩子，复用 `.hub_session.json` 只放行总管会话，非总管试图改总账直接硬拦截并纠偏（配合 Git 做完整护栏）。
-4. **1 秒确定性机械体检 + 极简瘦身（`--audit`）**：0 Token 消耗 1 秒扫完入口超行、Codex 32 KiB 截断风险、`CLAUDE.md` 屏蔽坑、`FOCUS.md` 过期日期、断链与裸 `[[双链]]` 歧义、明文密钥泄漏，并挂在 `--archive` 后静默顺手触发（全绿零打扰）。
+4. **1 秒确定性机械体检 + 极简瘦身（`--audit`）**：0 Token 消耗 1 秒扫完入口超行、Codex 32 KiB 截断风险、`CLAUDE.md` 屏蔽坑、`FOCUS.md` 过期日期与超 7 天未更新、断链与裸 `[[双链]]` 歧义、明文密钥泄漏，并挂在 `--archive` 后静默顺手触发（全绿零打扰）。
 5. **对话成果留存三问**：附带免交接硬边界与关窗提炼口令，消除每次关窗口前的心理负担。
 
 详细说明见 [`hub-handover/SKILL.md`](./hub-handover/SKILL.md)。

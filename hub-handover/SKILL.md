@@ -25,12 +25,14 @@ description: >-
 python "<SKILL_DIR>/scripts/handover_tool.py" --init "<HUB_DIR>"
 ```
 
-默认写入 7 份纯 Markdown 脱敏骨架：
+默认写入 9 份纯 Markdown 脱敏骨架：
 - `AGENTS.md`（顶层红线、模块隔离与两跳路由，严控 < 180 行 / 8 KB，避开 Codex 32 KiB 累计截断）
 - `CLAUDE.md`（仅 1 行 `@AGENTS.md`，兼容 Claude Code 新旧版并避开 Windows 软链坑）
 - `FOCUS.md`（唯一动态状态总账，硬约束压在 60–80 行以内）
 - `PROJECTS_MAP.md`（外部项目索引，全相对路径、禁用裸 `[[双链]]`）
-- `docs/decisions.md`（重大方向拍板与错判留痕，只追加不覆盖）
+- `memory/profile.md`（个人长期记忆：身份背景、能力边界、生活约束与偏好习惯，按需加载）
+- `memory/decisions.md`（重大方向拍板、推翻记录与跨场景避坑红线，只追加不覆盖）
+- `memory/people.md`（重要人际关系背景与相处边界，真实使用时建议加入 `.gitignore`）
 - `docs/project-template.md`（长线子项目模板，顶部锁死前 20 行「当前状态 + 已证伪假设」状态机）
 - `handover/README.md`（轻回执收件箱规范）
 
@@ -43,7 +45,7 @@ python "<SKILL_DIR>/scripts/handover_tool.py" --init "<HUB_DIR>"
    - 参考 `<SKILL_DIR>/templates/hooks/claude-code.settings.json`，合并到 `.claude/settings.json`（工作区级）或 `~/.claude/settings.json`（全局跨仓库硬拦）。
    - 脚本自动识别协议：Antigravity 返回 `exit 0` + `{"decision": "deny"}`，Claude Code 返回 `exit 2` + `stderr`。
 3. **自定义受保护文件清单**：
-   - 默认保护 `AGENTS.md`、`CLAUDE.md`、`FOCUS.md`、`PROJECTS_MAP.md`、`docs/decisions.md`。
+   - 默认保护 `AGENTS.md`、`CLAUDE.md`、`FOCUS.md`、`PROJECTS_MAP.md`、`memory/profile.md`、`memory/decisions.md`、`memory/people.md`（同时兼容旧版 `docs/decisions.md`）。
    - 如需追加外部文件或目录（例如日记目录 `Daily/`），在 `<HUB_DIR>/handover/.hub_protect.json` 中写入：
      ```json
      {
@@ -61,7 +63,7 @@ python "<SKILL_DIR>/scripts/handover_tool.py" --init "<HUB_DIR>"
 仅当满足以下任一真实变更条件时触发：
 - 阶段里程碑达成或关键产出落地（代码验收、文章定稿、版本发布等）；
 - 新增/归档了项目目录或改变了项目定位（需同步 `PROJECTS_MAP.md`）；
-- 做出重大方向调整或推翻旧判断（需记入 `docs/decisions.md`）；
+- 做出重大方向调整或推翻旧判断（需记入 `memory/decisions.md`）；
 - 出现新的硬截止日期或关键阻塞点。
 
 **执行步骤（禁止在业务窗口直接修改 `<HUB_DIR>/FOCUS.md`，已配 `PreToolUse` 钩子时会被直接硬拦）：**
@@ -96,7 +98,7 @@ python "<SKILL_DIR>/scripts/handover_tool.py" --init "<HUB_DIR>"
 2. **统一落盘（守住唯一事实源，不双写）**：
    - 阶段排位、硬截止日、跨项目待办变化 → 更新 `FOCUS.md`；
    - 新项目/目录或状态切换 → 更新 `PROJECTS_MAP.md`；
-   - 重大拍板或推翻错判 → 追加写入 `docs/decisions.md`。
+   - 重大拍板、推翻错判或跨项目踩坑红线 → 追加写入 `memory/decisions.md`。
 3. **清空已处理回执并顺手静默体检**：
    ```bash
    python "<SKILL_DIR>/scripts/handover_tool.py" --hub-dir "<HUB_DIR>" --archive
@@ -107,19 +109,19 @@ python "<SKILL_DIR>/scripts/handover_tool.py" --init "<HUB_DIR>"
 
 ## 模式 C：1 秒机械体检 + 瘦身核对（Dreaming 极简版，在总管窗口触发）
 
-当用户说“体检一下总账”或“做一次周度瘦身核对”时执行。核心原则：**机械检查交给脚本 1 秒扫完，语义删改先呈报审查表，获本人确认后再落盘，严禁静默删改总账或 `docs/`。**
+当用户说“体检一下总账”或“做一次周度瘦身核对”时执行。核心原则：**机械检查交给脚本 1 秒扫完，语义删改先呈报审查表，获本人确认后再落盘，严禁静默删改总账或 `memory/`。**
 
 1. **先跑 1 秒零依赖机械体检（零 Token 消耗）**：
    ```bash
    python "<SKILL_DIR>/scripts/handover_tool.py" --hub-dir "<HUB_DIR>" --audit
    ```
-   自动检查 6 类硬伤：`AGENTS.md` 行数与 Codex 32 KiB 累计字节、`CLAUDE.md` 桥接与屏蔽冲突、`FOCUS.md` 膨胀/残留 `[x]`/过期日期、库内断链与裸 `[[双链]]` 歧义、明文 API Key 泄漏、`handover/` 堆积与超 30 天旧归档/僵尸规则。
+   自动检查 6 类硬伤：`AGENTS.md` 行数与 Codex 32 KiB 累计字节、`CLAUDE.md` 桥接与屏蔽冲突、`FOCUS.md` 膨胀/残留 `[x]`/过期日期/超 7 天未更新、库内断链与裸 `[[双链]]` 歧义、明文 API Key 泄漏、`handover/` 堆积与超 30 天旧归档/僵尸规则。
 2. **顶层瘦身（控 `FOCUS.md` 体积在 60–80 行以内）**：
    - 挑出已打勾 `- [x]` 且完成超过 **7 天** 的待办、已过期的带删除线 `~~...~~` 截止日，提议移出顶层；
    - 单个项目现状描述超过 3 行时，提议压回 1–2 句，细节留给子项目 `PROJECT.md`。
 3. **口径校准（仅核对 `Active` 项目）**：
    - 对照 `PROJECTS_MAP.md` 中状态为 `Active` 的项目，核对各自核心入口文件与 `FOCUS.md` 是否一致，仅列出偏差项。
-4. **高门槛提拔（防垃圾经验污染 `docs/`）**：
+4. **高门槛提拔（防垃圾经验污染 `memory/`）**：
    - 回看过去 7 天 `handover/done/` 中的归档回执；
    - 仅在出现**重大方向拍板/推翻旧判断**或**跨两个以上项目的共性基建/排障规则**时提议沉淀；达不到门槛则直接写“本周无新增”。
 5. **固定呈报格式（控制在一屏以内，等用户拍板后再改文件）**：

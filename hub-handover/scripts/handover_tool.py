@@ -39,6 +39,9 @@ DEFAULT_PROTECTED_RELPATHS = (
     "FOCUS.md",
     "PROJECTS_MAP.md",
     "docs/decisions.md",
+    "memory/profile.md",
+    "memory/decisions.md",
+    "memory/people.md",
 )
 
 IGNORED_DIRS = {
@@ -535,7 +538,7 @@ def cmd_pre_hook(args: argparse.Namespace) -> int:
     file_list = ", ".join(p.name for p in files)
     msg = (
         f"[hub-handover] 检测到 {handover_dir} 中有 {len(files)} 份未处理专席回执：{file_list}。"
-        "请在回复用户前先读取这些回执，按需同步更新 FOCUS.md / PROJECTS_MAP.md / docs/decisions.md，"
+        "请在回复用户前先读取这些回执，按需同步更新 FOCUS.md / PROJECTS_MAP.md / memory/decisions.md，"
         "处理后运行 handover_tool.py --archive 清空收件箱。"
     )
     out = {
@@ -856,6 +859,25 @@ def run_audit(
         if checked_count >= 5:
             add("WARN", "focus_health", f"FOCUS.md 残留 {checked_count} 条已完成待办 `- [x]`，建议清理出顶层。")
 
+        # Freshness check on FOCUS.md header update date (>7 days triggers WARN)
+        for raw_line in focus_lines[:10]:
+            if "更新" in raw_line or "Updated" in raw_line:
+                m_upd = re.search(r"\b(20\d{2})-(\d{2})-(\d{2})\b", raw_line)
+                if m_upd:
+                    try:
+                        upd_date = dt.date(int(m_upd.group(1)), int(m_upd.group(2)), int(m_upd.group(3)))
+                        age_days = (today_date - upd_date).days
+                        stats["focus_age_days"] = age_days
+                        if age_days > 7:
+                            add(
+                                "WARN",
+                                "focus_health",
+                                f"FOCUS.md 更新日期停留在 {m_upd.group(0)}（已过去 {age_days} 天），建议做一次周度核对刷新。",
+                            )
+                    except ValueError:
+                        pass
+                break
+
         overdue: list[str] = []
         deadline_line_re = re.compile(
             r"^\s*-\s*(?:\*\*)?20\d{2}-\d{2}-\d{2}|(?:截止|deadline|ddl|\bdue\b)",
@@ -894,9 +916,10 @@ def run_audit(
         p = hub_dir / name
         if p.is_file():
             core_docs.append(p)
-    docs_dir = hub_dir / "docs"
-    if docs_dir.is_dir():
-        core_docs.extend(sorted(docs_dir.glob("*.md")))
+    for subdir in ("docs", "memory"):
+        d = hub_dir / subdir
+        if d.is_dir():
+            core_docs.extend(sorted(d.glob("*.md")))
 
     link_re = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
     wikilink_re = re.compile(r"\[\[([^\[\]|#]+)(?:[#|][^\[\]]*)?\]\]")
