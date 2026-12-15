@@ -11,11 +11,11 @@
 
 ---
 
-## 外部业务与代码项目索引
+## 外部项目与工作区索引
 
 | 项目 | 路径 | 定位 | 关键入口 | 状态 |
 | :--- | :--- | :--- | :--- | :---: |
-| **project-a** | `../projects/project-a` | 核心交付产品 | `AGENTS.md`、`PROJECT.md` | `Active` |
-| **project-b** | `../projects/project-b` | 近期比赛/演示项目 | `README.md` | `Active` |
-| **content-workspace** | `../content-workspace` | 个人内容与素材库 | `README.md` | `Active` |
-| **project-c** | `../projects/project-c` | 备选商业方向 | `PROJECT.md` | `Frozen` |
+| **project-a** | `../projects/project-a` | 核心交付项目 | `AGENTS.md`、`PROJECT.md` | `Active` |
+| **project-b** | `../projects/project-b` | 阶段性专项 / 实验项目 | `README.md` | `Active` |
+| **workspace-c** | `../workspace-c` | 长期积累目录（写作 / 学习 / 资料库） | `README.md` | `Active` |
+| **project-c** | `../projects/project-c` | 暂缓方向 | `PROJECT.md` | `Frozen` |

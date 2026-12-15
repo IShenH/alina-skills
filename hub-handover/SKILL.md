@@ -25,7 +25,7 @@ description: >-
 python "<SKILL_DIR>/scripts/handover_tool.py" --init "<HUB_DIR>"
 ```
 
-默认写入 9 份纯 Markdown 脱敏骨架：
+默认写入 9 份纯 Markdown 骨架：
 - `AGENTS.md`（顶层红线、模块隔离与两跳路由，严控 < 180 行 / 8 KB，避开 Codex 32 KiB 累计截断）
 - `CLAUDE.md`（仅 1 行 `@AGENTS.md`，兼容 Claude Code 新旧版并避开 Windows 软链坑）
 - `FOCUS.md`（唯一动态状态总账，硬约束压在 60–80 行以内）
