@@ -30,7 +30,7 @@
 | [FOCUS.md](FOCUS.md) | 唯一动态状态总账：当前排位、硬截止日、暂缓清单与跨项目待办 |
 | [PROJECTS_MAP.md](PROJECTS_MAP.md) | 外部所有代码仓、内容库与工具目录索引 |
 | [memory/profile.md](memory/profile.md) | 个人长期记忆：身份背景、能力边界、生活约束与偏好习惯（按需加载） |
-| [memory/decisions.md](memory/decisions.md) | 重大方向拍板、推翻记录与跨场景避坑红线（只追加不覆盖） |
+| [memory/decisions.md](memory/decisions.md) | 重大方向拍板、推翻记录与跨场景避坑红线（顶部置顶常驻红线 + 倒序写入） |
 | [memory/people.md](memory/people.md) | 重要人际关系背景与相处边界（真实使用时建议加入 `.gitignore`） |
 | [docs/project-template.md](docs/project-template.md) | 长线子项目文档模板（顶部前 20 行状态机规范） |
 | [handover/README.md](handover/README.md) | 跨窗口轻量交接回执规范 |

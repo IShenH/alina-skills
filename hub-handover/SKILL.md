@@ -31,7 +31,7 @@ python "<SKILL_DIR>/scripts/handover_tool.py" --init "<HUB_DIR>"
 - `FOCUS.md`（唯一动态状态总账，硬约束压在 60–80 行以内）
 - `PROJECTS_MAP.md`（外部项目索引，全相对路径、禁用裸 `[[双链]]`）
 - `memory/profile.md`（个人长期记忆：身份背景、能力边界、生活约束与偏好习惯，按需加载）
-- `memory/decisions.md`（重大方向拍板、推翻记录与跨场景避坑红线，只追加不覆盖）
+- `memory/decisions.md`（重大方向拍板、推翻记录与跨场景避坑红线，顶部置顶常驻红线 + 倒序写入）
 - `memory/people.md`（重要人际关系背景与相处边界，真实使用时建议加入 `.gitignore`）
 - `docs/project-template.md`（长线子项目模板，顶部锁死前 20 行「当前状态 + 已证伪假设」状态机）
 - `handover/README.md`（轻回执收件箱规范）
@@ -98,7 +98,7 @@ python "<SKILL_DIR>/scripts/handover_tool.py" --init "<HUB_DIR>"
 2. **统一落盘（守住唯一事实源，不双写）**：
    - 阶段排位、硬截止日、跨项目待办变化 → 更新 `FOCUS.md`；
    - 新项目/目录或状态切换 → 更新 `PROJECTS_MAP.md`；
-   - 重大拍板、推翻错判或跨项目踩坑红线 → 追加写入 `memory/decisions.md`。
+   - 重大拍板、推翻错判或跨项目踩坑红线 → 顶部倒序写入 `memory/decisions.md`。
 3. **清空已处理回执并顺手静默体检**：
    ```bash
    python "<SKILL_DIR>/scripts/handover_tool.py" --hub-dir "<HUB_DIR>" --archive
